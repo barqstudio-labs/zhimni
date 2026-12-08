@@ -104,8 +104,10 @@ var filt = { id: 'f', name: 'فلتر مياه', bought: '2026-01-01', warrantyM
 eq(C.nextService(filt), '2027-11-08', '٣٤٢ يوم من ١ ديسمبر ٢٠٢٦ = ٨ نوفمبر ٢٠٢٧');
 eq(C.daysBetween('2026-12-01', C.nextService(filt)), 342, 'الفرق بالظبط ٣٤٢ يوم');
 eq(C.daysBetween(TODAY, C.nextService(filt)), 335, 'باقي ٣٣٥ يوم من ٨ ديسمبر');
-eq(C.nextService({ id: 'g', name: 'x', bought: '2026-01-01', serviceEveryDays: 365 }), '2027-01-01', '٣٦٥ يوم تعطي سنة');
-eq(C.nextService({ id: 'h', name: 'x', bought: '2026-01-01', serviceEveryDays: 180 }), '2026-06-30', '١٨٠ يوم');
+eq(C.nextService({ id: 'g', name: 'x', bought: '2026-01-01', serviceEveryDays: 365 }), '2027-01-01', 'من ١ يناير ٢٠٢٦ + ٣٦٥ يوم = ١ يناير ٢٠٢٧');
+eq(C.nextService({ id: 'h', name: 'x', bought: '2026-01-01', serviceEveryDays: 180 }), '2026-06-30', 'من ١ يناير ٢٠٢٦ + ١٨٠ يوم = ٣٠ يونيو ٢٠٢٦');
+eq(C.addDays('2026-12-01', 365), '2027-12-01', 'من ١ ديسمبر ٢٠٢٦ + ٣٦٥ يوم = ١ ديسمبر ٢٠٢٧');
+eq(C.addDays('2026-12-01', 180), '2027-05-30', 'من ١ ديسمبر ٢٠٢٦ + ١٨٠ يوم = ٣٠ مايو ٢٠٢٧');
 
 console.log(pass + ' passed, ' + fail + ' failed');
 if (fail) { console.log(fails.join('\n')); process.exit(1); }
