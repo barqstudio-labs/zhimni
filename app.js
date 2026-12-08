@@ -337,6 +337,11 @@
     bottom.appendChild(navBtn('نسخة احتياطية', 'backup', '⇄'));
   }
 
-  window.__zhimni = { go: go, state: function () { return state; } };
   render();
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () { /* المتصفح مش داعم أو الملف مش متاح */ });
+    });
+  }
 })();

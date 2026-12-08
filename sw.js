@@ -1,5 +1,5 @@
 /* ضماني — عامل الخدمة (كاش أولًا، مع تحديث اسم الكاش في كل إصدار) */
-var CACHE = 'zhimni-v1';
+var CACHE = 'zhimni-v2';
 var FILES = ['./', './index.html', './styles.css', './app.js', './core.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', function (e) {
@@ -14,6 +14,17 @@ self.addEventListener('activate', function (e) {
 
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
+
+  // التنقل: من الشبكة الأول، ولو مفيش شبكة نرجّع index.html من الكاش
+  if (e.request.mode === 'navigate') {
+    e.respondWith(fetch(e.request).then(function (res) {
+      var copy = res.clone();
+      caches.open(CACHE).then(function (c) { c.put('./index.html', copy); });
+      return res;
+    }).catch(function () { return caches.match('./index.html'); }));
+    return;
+  }
+
   e.respondWith(caches.match(e.request).then(function (hit) {
     return hit || fetch(e.request).then(function (res) {
       var copy = res.clone();
