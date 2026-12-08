@@ -1,6 +1,6 @@
 /* ضماني — عامل الخدمة (كاش أولًا، مع تحديث اسم الكاش في كل إصدار) */
-var CACHE = 'zhimni-v2';
-var FILES = ['./', './index.html', './styles.css', './app.js', './core.js', './manifest.webmanifest', './icon.svg'];
+var CACHE = 'zhimni-v3';
+var FILES = ['./', './index.html', './styles.css', './app.js', './core.js', './manifest.webmanifest', './icon.svg', './nawa.js'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
