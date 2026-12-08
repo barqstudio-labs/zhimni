@@ -1,35 +1,40 @@
-/* ضماني — عامل الخدمة (كاش أولًا، مع تحديث اسم الكاش في كل إصدار) */
-var CACHE = 'zhimni-v4';
-var FILES = ['./', './index.html', './styles.css', './app.js', './core.js', './manifest.webmanifest', './icon.svg', './nawa.js'];
-
+var CACHE = 'zhimni-v5';
+var PREFIX = 'zhimni-';
+var ASSETS = ['./', './index.html', './styles.css', './app.js', './core.js', './manifest.webmanifest', './icon.svg', './nawa.js'];
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
 });
-
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return k !== CACHE && k.startsWith('zhimni-'); }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(keys.filter(function (k) { return k.indexOf(PREFIX) === 0 && k !== CACHE; }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
-
+// شبكة أولًا للـHTML والـCSS والـJS: أي إصلاح يوصل من غير ما نعتمد على رقم الكاش.
+// كاش أولًا للأيقونات والخطوط بس.
 self.addEventListener('fetch', function (e) {
-  if (e.request.method !== 'GET') return;
-
-  // التنقل: من الشبكة الأول، ولو مفيش شبكة نرجّع index.html من الكاش
-  if (e.request.mode === 'navigate') {
-    e.respondWith(fetch(e.request).then(function (res) {
-      var copy = res.clone();
-      caches.open(CACHE).then(function (c) { c.put('./index.html', copy); });
-      return res;
-    }).catch(function () { return caches.match('./index.html'); }));
+  var req = e.request;
+  if (req.method !== 'GET') return;
+  var url;
+  try { url = new URL(req.url); } catch (err) { return; }
+  if (url.origin !== self.location.origin) return;
+  var isStatic = /\.(png|jpe?g|svg|webp|ico|gif|woff2?|ttf|otf)$/i.test(url.pathname);
+  if (isStatic) {
+    e.respondWith(caches.match(req).then(function (hit) {
+      return hit || fetch(req).then(function (res) {
+        if (res && res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {}); }
+        return res;
+      });
+    }));
     return;
   }
-
-  e.respondWith(caches.match(e.request).then(function (hit) {
-    return hit || fetch(e.request).then(function (res) {
-      var copy = res.clone();
-      caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
-      return res;
-    }).catch(function () { return caches.match('./index.html'); });
+  e.respondWith(fetch(req).then(function (res) {
+    if (res && res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {}); }
+    return res;
+  }).catch(function () {
+    return caches.match(req).then(function (hit) {
+      if (hit) return hit;
+      if (req.mode === 'navigate') return caches.match('./index.html');
+      return Response.error();
+    });
   }));
 });
