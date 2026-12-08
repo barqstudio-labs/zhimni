@@ -1,0 +1,15 @@
+{
+  "name": "ضماني — ضمان وصيانة حاجات البيت",
+  "short_name": "ضماني",
+  "description": "تابع ضمان وصيانة أجهزة البيت: تاريخ الشراء، نهاية الضمان، موعد الصيانة الجاي، وسجل المصاريف.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f1e8",
+  "theme_color": "#a8452f",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
