@@ -99,5 +99,13 @@ var mixed = C.importJSON(JSON.stringify({ app: 'zhimni', items: [{ name: 'صح',
 eq(mixed.state.items.length, 1, 'العناصر الغلط اترفضت');
 eq(mixed.state.log.length, 1, 'سطر الصيانة اللي ليه جهاز اتقبل');
 
+// حالة الفلتر بالظبط: صيانة ١ ديسمبر ٢٠٢٦ وكل ٣٤٢ يوم
+var filt = { id: 'f', name: 'فلتر مياه', bought: '2026-01-01', warrantyMonths: 12, serviceEveryDays: 342, lastService: '2026-12-01' };
+eq(C.nextService(filt), '2027-11-08', '٣٤٢ يوم من ١ ديسمبر ٢٠٢٦ = ٨ نوفمبر ٢٠٢٧');
+eq(C.daysBetween('2026-12-01', C.nextService(filt)), 342, 'الفرق بالظبط ٣٤٢ يوم');
+eq(C.daysBetween(TODAY, C.nextService(filt)), 335, 'باقي ٣٣٥ يوم من ٨ ديسمبر');
+eq(C.nextService({ id: 'g', name: 'x', bought: '2026-01-01', serviceEveryDays: 365 }), '2027-01-01', '٣٦٥ يوم تعطي سنة');
+eq(C.nextService({ id: 'h', name: 'x', bought: '2026-01-01', serviceEveryDays: 180 }), '2026-06-30', '١٨٠ يوم');
+
 console.log(pass + ' passed, ' + fail + ' failed');
 if (fail) { console.log(fails.join('\n')); process.exit(1); }
