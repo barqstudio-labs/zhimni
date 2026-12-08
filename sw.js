@@ -1,5 +1,5 @@
 /* ضماني — عامل الخدمة (كاش أولًا، مع تحديث اسم الكاش في كل إصدار) */
-var CACHE = 'zhimni-v3';
+var CACHE = 'zhimni-v4';
 var FILES = ['./', './index.html', './styles.css', './app.js', './core.js', './manifest.webmanifest', './icon.svg', './nawa.js'];
 
 self.addEventListener('install', function (e) {
@@ -8,7 +8,7 @@ self.addEventListener('install', function (e) {
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+    return Promise.all(keys.filter(function (k) { return k !== CACHE && k.startsWith('zhimni-'); }).map(function (k) { return caches.delete(k); }));
   }).then(function () { return self.clients.claim(); }));
 });
 
