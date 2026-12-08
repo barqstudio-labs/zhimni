@@ -1,4 +1,4 @@
-var CACHE = 'zhimni-v5';
+var CACHE = 'zhimni-v6';
 var PREFIX = 'zhimni-';
 var ASSETS = ['./', './index.html', './styles.css', './app.js', './core.js', './manifest.webmanifest', './icon.svg', './nawa.js'];
 self.addEventListener('install', function (e) {
