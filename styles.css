@@ -30,9 +30,9 @@
   color-scheme: light;
 
   /* identity — overridden per app */
-  --a-h: 30;
-  --a-c: 0.135;
-  --a-l: 0.54;
+  --a-h: 335;
+  --a-c: 0.115;
+  --a-l: 0.50;
 
   /* accent ramp, computed in OKLCH so every app steps identically */
   --a-50: oklch(97.2% 0.014 var(--a-h));
@@ -1252,7 +1252,7 @@ table.data tr:last-child td {
 }
 
 /* ضماني — ضمان وصيانة حاجات البيت · نَوى */
-:root{--a-h:30;--a-c:0.135;--a-l:0.54}
+:root{--a-h:335;--a-c:0.115;--a-l:0.50}
 
 /* ضماني — rules that belong to this app only */
 
