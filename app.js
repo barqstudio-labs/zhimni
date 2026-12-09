@@ -240,6 +240,7 @@
     wrap.appendChild(h('button', { class: 'back', type: 'button', text: 'رجوع', onclick: function () { go('home'); } }));
     var name = h('input', { class: 'input', type: 'text', id: 'fName', maxlength: '40', placeholder: 'مثال: تكييف الصالة' });
     var cat = h('select', { class: 'input', id: 'fCat' }, C.CATEGORIES.map(function (c) { return h('option', { value: c, text: c }); }));
+    cat.value = 'أخرى';
     var bought = dateField('b', todayISO());
     var warranty = arabizeDigits(h('input', { class: 'input', type: 'text', inputmode: 'numeric', maxlength: '3', id: 'fWarranty', value: ar(12) }));
     var every = arabizeDigits(h('input', { class: 'input', type: 'text', inputmode: 'numeric', maxlength: '4', id: 'fEvery', placeholder: 'مثال: ١٨٠' }));
