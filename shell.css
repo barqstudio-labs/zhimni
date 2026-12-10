@@ -1,0 +1,4 @@
+/* ---------- تشريح الغلاف (مواصفة ٩ ديسمبر) — ضِمني ---------- */
+:root { --header-h: 60px; }
+.topbar { min-height: var(--header-h); }
+.stat, .empty { border-radius: var(--r-xl); padding: var(--s-5); }
